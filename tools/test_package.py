@@ -65,6 +65,19 @@ class PackageSourceTests(unittest.TestCase):
         with self.subTest(tool='validator'):
             self.assertNotEqual(validated.returncode, 0, validated.stdout)
 
+    def test_unreleased_notes_are_not_packaged(self):
+        notes = self.root / 'changelog' / 'unreleased'
+        notes.mkdir(parents=True)
+        (notes / 'README.md').write_text('instructions\n')
+        (notes / 'fix.txt').write_text('  Bugfixes:\n    - Pending.\n')
+        self.git('add', 'changelog')
+        built = self.tool('package.py')
+        self.assertEqual(built.returncode, 0, built.stderr)
+        with zipfile.ZipFile(self.output / 'jatmn_stone_ammo_1.2.9.zip') as package:
+            self.assertFalse(any('unreleased' in name for name in package.namelist()))
+        validated = self.tool('validate_package.py')
+        self.assertEqual(validated.returncode, 0, validated.stderr)
+
     def test_mod_package_round_trip(self):
         # Exercise this mod's actual entrypoints and existing notices.
         built = self.tool('package.py')

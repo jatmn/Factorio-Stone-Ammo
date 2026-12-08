@@ -186,6 +186,7 @@ class RoutingTests(unittest.TestCase):
             (['.github/release-please-config.json'], {'python'}),
             (['.github/.release-please-manifest.json'], {'python'}),
             (['.github/version.txt'], {'python'}),
+            (['tools/release-metadata.json'], {'python'}),
             (['tools/package.py', 'tools/validate_package.py'], {'python', 'package'}),
             (['info.json', 'locale/en/yuoki.cfg', 'graphics/new.png'], {'package'}),
             (['README.md', 'NOTICE', 'graphics/README.md'], {'package'}),
