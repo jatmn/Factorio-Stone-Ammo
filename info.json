@@ -1,13 +1,12 @@
-
 {
 	"name": "jatmn_stone_ammo",
 	"version": "0.0.8",
-	"date": "2026-10-08",
+	"date": "2026-12-08",
 	"author": "JATMN",
 	"factorio_version": "2.1",
 	"dependencies": [
-	  "! xchos_op_stone_ammo"	
-	],  	
-	"title": "Cheap Stone Ammo ",  
+		"! xchos_op_stone_ammo"
+	],
+	"title": "Cheap Stone Ammo ",
 	"description": "Cheap Stone Ammo...? - Now with Settings!\nThis Ammo was created for world/mods that have limited starting resources and making traditional Ammo is an issue.\n\nAmmo is purely made of stone ore. Does very very limited damage, but does a little knockback.. because why not its stone right?"
 }
