@@ -1432,7 +1432,7 @@ class ReleaseDateStamp(unittest.TestCase):
 
 
     def test_unreadable_parent_git_refuses_nested_restamp(self):
-        from release_metadata import _GitRun, _assert_date_may_restamp, _git
+        from release_metadata import _GitRun, _assert_date_may_restamp
         nested = self.root / 'mod'
         nested.mkdir()
         with patch('release_metadata._git_metadata_on_path', return_value=True):
